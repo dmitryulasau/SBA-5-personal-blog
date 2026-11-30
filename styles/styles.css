@@ -6,14 +6,22 @@ body {
   font-family: "Roboto", sans-serif;
 }
 
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
+}
+
 img {
-  width: 100%;
-  height: auto;
+  /* width: 100%;
+  height: auto; */
 }
 
 :root {
   /* Colors */
   --white: #ffffff;
   --black: #121212;
-
+  --main-blue: #1c5d99;
+  --light-blue: #bbcde5;
 }

@@ -11,10 +11,63 @@
       crossorigin="anonymous"
     />
     <!-- CSS -->
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <link rel="stylesheet" href="./styles/hero.css" />
+    <link rel="stylesheet" href="./styles/nav.css" />
+    <link rel="stylesheet" href="./styles/posts.css" />
     <!-- SCRIPT -->
     <script src="./script.js" defer></script>
     <title>Personal Blog</title>
   </head>
-  <body></body>
+  <body>
+    <div class="container py-4">
+      <nav class="navbar rounded-top">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img src="./assets/icon-book.png" alt="Logo" width="24" height="24" class="d-inline-block align-text-top" />
+            Personal Blog
+          </a>
+          <a class="navbar-brand" href="#">
+            <img src="./assets/icon-menu.png" alt="Menu" width="24" height="24" class="d-inline-block align-text-top" />
+          </a>
+        </div>
+      </nav>
+      <main>
+        <section class="hero container-fluid d-flex flex-column justify-content-center mb-4 rounded-bottom">
+          <h1 class="hero__heading fs-1 fw-bold">What is in your mind?</h1>
+          <p class="hero__text">A place to write and keep your ideas</p>
+        </section>
+        <!-- CREATE A POST -->
+        <section class="container-fluid mb-4">
+          <div class="card shadow">
+            <div class="card-header">Create a Post</div>
+            <div class="card-body">
+              <form id="post-form">
+                <!-- TITLE -->
+                <div class="mb-3">
+                  <label for="post-title" name="post-title" class="form-label">Title</label>
+                  <input type="text" id="post-title" class="form-control" maxlength="80" />
+                  <span id="title-error" class="error-message">error</span>
+                </div>
+                <!-- TEXTAREA -->
+                <div class="mb-4">
+                  <label for="post-text" class="form-label">Content</label>
+                  <textarea name="post-text" id="post-text" rows="5" class="form-control"></textarea>
+                  <span id="text-error" class="error-message">error</span>
+                </div>
+                <!-- BUTTON -->
+                <button type="submit" id="btn-submit" class="btn btn-primary">Create a Post</button>
+              </form>
+            </div>
+          </div>
+        </section>
+        <!-- POSTS -->
+        <section class="container-fluid">
+          <div class="d-flex flex-column justify-content-center align-items-center posts rounded">
+            <h2 class="">No posts yet</h2>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
 </html>
