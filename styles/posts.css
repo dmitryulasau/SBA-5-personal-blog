@@ -2,3 +2,11 @@
   min-height: 120px;
   background-color: var(--light-blue);
 }
+
+.post__date {
+  color: var(--bs-tertiary-color);
+}
+
+.post__header {
+  background-color: var(--light-blue);
+}

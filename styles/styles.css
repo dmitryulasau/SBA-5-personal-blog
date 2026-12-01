@@ -13,15 +13,11 @@ p {
   padding: 0;
 }
 
-img {
-  /* width: 100%;
-  height: auto; */
-}
-
 :root {
   /* Colors */
   --white: #ffffff;
   --black: #121212;
   --main-blue: #1c5d99;
   --light-blue: #bbcde5;
+  --error: #b50f23;
 }

@@ -22,14 +22,8 @@
   <body>
     <div class="container py-4">
       <nav class="navbar rounded-top">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">
-            <img src="./assets/icon-book.png" alt="Logo" width="24" height="24" class="d-inline-block align-text-top" />
-            Personal Blog
-          </a>
-          <a class="navbar-brand" href="#">
-            <img src="./assets/icon-menu.png" alt="Menu" width="24" height="24" class="d-inline-block align-text-top" />
-          </a>
+        <div class="container-fluid d-flex justify-content-center align-items-center">
+          <h2 class="">Personal Blog</h2>
         </div>
       </nav>
       <main>
@@ -37,36 +31,66 @@
           <h1 class="hero__heading fs-1 fw-bold">What is in your mind?</h1>
           <p class="hero__text">A place to write and keep your ideas</p>
         </section>
-        <!-- CREATE A POST -->
-        <section class="container-fluid mb-4">
-          <div class="card shadow">
-            <div class="card-header">Create a Post</div>
-            <div class="card-body">
-              <form id="post-form">
-                <!-- TITLE -->
-                <div class="mb-3">
-                  <label for="post-title" name="post-title" class="form-label">Title</label>
-                  <input type="text" id="post-title" class="form-control" maxlength="80" />
-                  <span id="title-error" class="error-message">error</span>
-                </div>
-                <!-- TEXTAREA -->
-                <div class="mb-4">
-                  <label for="post-text" class="form-label">Content</label>
-                  <textarea name="post-text" id="post-text" rows="5" class="form-control"></textarea>
-                  <span id="text-error" class="error-message">error</span>
-                </div>
-                <!-- BUTTON -->
-                <button type="submit" id="btn-submit" class="btn btn-primary">Create a Post</button>
-              </form>
+
+        <div class="container-fluid d-md-flex">
+          <!-- CREATE A POST -->
+          <section class="container-fluid mb-4">
+            <div class="card shadow">
+              <div class="card-header">Create a Post</div>
+              <div class="card-body">
+                <form id="post-form">
+                  <!-- TITLE -->
+                  <div class="mb-3">
+                    <label for="post-title" name="post-title" class="form-label fw-bold">Title</label>
+                    <input type="text" id="post-title" class="form-control" maxlength="80" />
+                    <span id="title-error" class="error-message">error</span>
+                  </div>
+                  <!-- TEXTAREA -->
+                  <div class="mb-4">
+                    <label for="post-text" class="form-label fw-bold">Content</label>
+                    <textarea name="post-text" id="post-text" rows="5" class="form-control"></textarea>
+                    <span id="text-error" class="error-message">error</span>
+                  </div>
+                  <!-- BUTTON -->
+                  <button type="submit" id="btn-submit" class="btn btn-primary">Create a Post</button>
+                </form>
+              </div>
             </div>
-          </div>
-        </section>
-        <!-- POSTS -->
-        <section class="container-fluid">
-          <div class="d-flex flex-column justify-content-center align-items-center posts rounded">
+          </section>
+          <!-- POSTS -->
+          <section class="container-fluid d-flex flex-column gap-4">
+            <!-- <div class="d-flex flex-column justify-content-center align-items-center posts rounded">
             <h2 class="">No posts yet</h2>
-          </div>
-        </section>
+          </div> -->
+
+            <!-- POST -->
+            <div class="post card">
+              <div class="card-header post__header"></div>
+              <div class="card-body">
+                <h3 class="post__title fw-bold">Lab 5 Personal Blog</h3>
+                <p class="mb-1">Created a personal blog post platform. Using Bootstrap and JS form validations.</p>
+                <span class="post__date bs-tertiary-color d-block mb-2">Nov 30, 2026</span>
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-primary">Edit</button>
+                  <button class="btn btn-danger">Delete</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="post card">
+              <div class="card-header post__header"></div>
+              <div class="card-body">
+                <h3 class="post__title fw-bold">Lab 5 Personal Blog</h3>
+                <p class="mb-1">Created a personal blog post platform. Using Bootstrap and JS form validations.</p>
+                <span class="post__date bs-tertiary-color d-block mb-2">Nov 30, 2026</span>
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-primary">Edit</button>
+                  <button class="btn btn-danger">Delete</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   </body>

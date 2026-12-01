@@ -1,7 +1,4 @@
 .navbar {
   background-color: var(--main-blue);
-}
-
-.navbar-brand {
   color: var(--white);
 }
