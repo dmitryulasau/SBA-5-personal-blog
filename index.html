@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./styles/hero.css" />
     <link rel="stylesheet" href="./styles/nav.css" />
     <link rel="stylesheet" href="./styles/posts.css" />
+    <link rel="stylesheet" href="./styles/errors.css" />
     <!-- SCRIPT -->
     <script src="./script.js" defer></script>
     <title>Personal Blog</title>
@@ -43,13 +44,13 @@
                   <div class="mb-3">
                     <label for="post-title" class="form-label fw-bold">Title</label>
                     <input type="text" id="post-title" name="post-title" class="form-control" maxlength="80" />
-                    <span id="title-error" class="error-message"></span>
+                    <span id="title-error" class="d-block error-message mt-1"></span>
                   </div>
                   <!-- TEXTAREA -->
                   <div class="mb-4">
                     <label for="post-text" class="form-label fw-bold">Content</label>
                     <textarea name="post-text" id="post-text" rows="5" class="form-control"></textarea>
-                    <span id="text-error" class="error-message"></span>
+                    <span id="text-error" class="d-block error-message mt-1"></span>
                   </div>
                   <!-- BUTTON -->
                   <button type="submit" id="btn-submit" class="btn btn-primary">Create a Post</button>

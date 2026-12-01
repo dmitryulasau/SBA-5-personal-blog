@@ -6,6 +6,11 @@ body {
   font-family: "Roboto", sans-serif;
 }
 
+main {
+  height: 100vh;
+  background-color: #f7f7f6;
+}
+
 h1,
 h2,
 p {

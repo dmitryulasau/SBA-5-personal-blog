@@ -19,7 +19,7 @@ postForm.addEventListener("submit", (e) => {
   const text = textInput.value.trim();
   const date = new Date(id);
 
-  if (!title || !text) {
+  if (!formValidation(title, text)) {
     return;
   }
 
@@ -90,6 +90,26 @@ function renderPosts() {
   posts.forEach((post) => createPost(post));
 
   postsPlaceholder.classList.toggle("d-none", posts.length > 0);
+}
+
+// ERRORS VALIDATION
+function formValidation(title, text) {
+  let isFormValid = true;
+
+  errorTitle.textContent = "";
+  errorText.textContent = "";
+
+  if (title === "") {
+    errorTitle.textContent = "Please enter a Post Title.";
+    isFormValid = false;
+  }
+
+  if (text === "") {
+    errorText.textContent = "Please enter some text for your Post.";
+    isFormValid = false;
+  }
+
+  return isFormValid;
 }
 
 renderPosts();
