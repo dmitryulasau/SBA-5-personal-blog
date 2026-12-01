@@ -1,14 +1,19 @@
 // POSTS ARRAY
-const posts = [];
+let posts = [];
 
-const postsPlaceholder = document.querySelector(".posts-placeholder");
+const postForm = document.getElementById("post-form");
 const titleInput = document.getElementById("post-title");
+const errorTitle = document.getElementById("title-error");
 const textInput = document.getElementById("post-text");
+const errorText = document.getElementById("text-error");
 const createPostButton = document.getElementById("btn-submit");
+const postsContainer = document.querySelector(".posts-container");
+const postsPlaceholder = document.querySelector(".posts-placeholder");
 
-// CREATE A POST BUTTON EVENT
-createPostButton.addEventListener("click", (e) => {
+// FORM SUBMIT
+postForm.addEventListener("submit", (e) => {
   e.preventDefault();
+
   const id = Date.now();
   const title = titleInput.value.trim();
   const text = textInput.value.trim();
@@ -26,8 +31,7 @@ createPostButton.addEventListener("click", (e) => {
   });
 
   console.log(posts);
-  titleInput.value = "";
-  textInput.value = "";
+  postForm.reset();
   titleInput.focus();
 
   renderPosts();
@@ -59,11 +63,14 @@ function createPost(post) {
   const actionButtonsContainer = document.createElement("div");
   actionButtonsContainer.classList.add("d-flex", "justify-content-between");
   const editButton = document.createElement("button");
-  const deleteButton = document.createElement("button");
   editButton.classList.add("btn", "btn-primary", "btn-edit");
   editButton.textContent = "Edit";
+  editButton.type = "button";
+  const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
   deleteButton.classList.add("btn", "btn-danger", "btn-delete");
+  deleteButton.type = "button";
+
   // DOM POST
   postsContainer.append(card);
   card.append(cardHeader);
@@ -78,10 +85,11 @@ function createPost(post) {
 
 // RENDER ALL POSTS
 function renderPosts() {
-  const postsContainer = document.querySelector(".posts-container");
   postsContainer.innerHTML = "";
 
   posts.forEach((post) => createPost(post));
 
   postsPlaceholder.classList.toggle("d-none", posts.length > 0);
 }
+
+renderPosts();
