@@ -1,6 +1,7 @@
 // POSTS ARRAY
 const posts = [];
 
+const postsPlaceholder = document.querySelector(".posts-placeholder");
 const titleInput = document.getElementById("post-title");
 const textInput = document.getElementById("post-text");
 const createPostButton = document.getElementById("btn-submit");
@@ -9,14 +10,20 @@ const createPostButton = document.getElementById("btn-submit");
 createPostButton.addEventListener("click", (e) => {
   e.preventDefault();
   const id = Date.now();
-  const title = titleInput.value.trim()[0].toUpperCase() + titleInput.value.trim().slice(1);
-  const text = textInput.value.trim()[0].toUpperCase() + textInput.value.trim().slice(1);
+  const title = titleInput.value.trim();
+  const text = textInput.value.trim();
   const date = new Date(id);
+
   if (!title || !text) {
     return;
   }
 
-  posts.push({ id: id, title: title, text: text, date: date.toLocaleString() });
+  posts.push({
+    id: id,
+    title: title[0].toUpperCase() + title.slice(1),
+    text: text[0].toUpperCase() + text.slice(1),
+    date: date.toLocaleString(),
+  });
 
   console.log(posts);
   titleInput.value = "";
@@ -75,4 +82,6 @@ function renderPosts() {
   postsContainer.innerHTML = "";
 
   posts.forEach((post) => createPost(post));
+
+  postsPlaceholder.classList.toggle("d-none", posts.length > 0);
 }
