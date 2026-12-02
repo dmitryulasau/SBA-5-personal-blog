@@ -1,5 +1,6 @@
 // POSTS ARRAY
 let posts = [];
+console.log(posts);
 
 const postForm = document.getElementById("post-form");
 const titleInput = document.getElementById("post-title");
@@ -9,6 +10,27 @@ const errorText = document.getElementById("text-error");
 const createPostButton = document.getElementById("btn-submit");
 const postsContainer = document.querySelector(".posts-container");
 const postsPlaceholder = document.querySelector(".posts-placeholder");
+
+// LOCAL STORAGE
+const storageKey = "blogPosts";
+
+function savePosts() {
+  localStorage.setItem(storageKey, JSON.stringify(posts));
+}
+
+function getPosts() {
+  const storedPosts = localStorage.getItem(storageKey);
+
+  if (storedPosts === null) {
+    return [];
+  }
+
+  try {
+    return JSON.parse(storedPosts);
+  } catch {
+    return [];
+  }
+}
 
 // FORM SUBMIT
 postForm.addEventListener("submit", (e) => {
@@ -30,6 +52,9 @@ postForm.addEventListener("submit", (e) => {
     date: date.toLocaleString(),
   });
 
+  // TO LOCAL STORAGE
+  savePosts();
+
   console.log(posts);
   postForm.reset();
   titleInput.focus();
@@ -44,7 +69,7 @@ function createPost(post) {
   card.classList.add("post", "card");
   card.dataset.id = post.id;
   const cardHeader = document.createElement("div");
-  cardHeader.classList.add("card-header", "post__header");
+  cardHeader.classList.add("card-header", "post__header", "border-0");
   const cardBody = document.createElement("div");
   cardBody.classList.add("card-body");
   // POST TITLE
@@ -112,4 +137,5 @@ function formValidation(title, text) {
   return isFormValid;
 }
 
+posts = getPosts();
 renderPosts();
