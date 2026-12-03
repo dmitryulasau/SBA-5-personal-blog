@@ -45,12 +45,21 @@ postForm.addEventListener("submit", (e) => {
     return;
   }
 
-  posts.push({
-    id: id,
-    title: title[0].toUpperCase() + title.slice(1),
-    text: text[0].toUpperCase() + text.slice(1),
-    date: date.toLocaleString(),
-  });
+  if (editingId !== null) {
+    const postToEdit = posts.find((post) => post.id === editingId);
+
+    postToEdit.title = title[0].toUpperCase() + title.slice(1);
+    postToEdit.text = text[0].toUpperCase() + text.slice(1);
+
+    resetForm();
+  } else {
+    posts.push({
+      id: id,
+      title: title[0].toUpperCase() + title.slice(1),
+      text: text[0].toUpperCase() + text.slice(1),
+      date: date.toLocaleString(),
+    });
+  }
 
   // TO LOCAL STORAGE
   savePosts();
@@ -146,7 +155,7 @@ postsContainer.addEventListener("click", (e) => {
 
   const postCard = e.target.closest(".post");
   console.log(postCard);
-  
+
   const id = Number(postCard.dataset.id);
 
   posts = posts.filter((post) => post.id !== id);
@@ -154,6 +163,37 @@ postsContainer.addEventListener("click", (e) => {
   savePosts();
   renderPosts();
 });
+
+// EDIT POST
+let editingId = null;
+
+postsContainer.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-edit")) {
+    return;
+  }
+
+  const postCard = e.target.closest(".post");
+  const id = Number(postCard.dataset.id);
+  const post = posts.find((post) => post.id === id);
+
+  titleInput.value = post.title;
+  textInput.value = post.text;
+  createPostButton.textContent = "Update Post";
+  createPostButton.classList.toggle("btn-success");
+  errorTitle.textContent = "";
+  errorText.textContent = "";
+  editingId = id;
+  e.target.classList.toggle("btn-success");
+  titleInput.focus();
+});
+
+// RESET FORM AFTER POST UPDATE
+function resetForm() {
+  editingId = null;
+  createPostButton.textContent = "Create a Post";
+  createPostButton.classList.remove("btn-success");
+  createPostButton.classList.add("btn-primary");
+}
 
 posts = getPosts();
 renderPosts();
