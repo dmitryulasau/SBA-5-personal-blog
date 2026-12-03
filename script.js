@@ -137,5 +137,23 @@ function formValidation(title, text) {
   return isFormValid;
 }
 
+// DELETE POST
+console.log(postsContainer);
+postsContainer.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-delete")) {
+    return;
+  }
+
+  const postCard = e.target.closest(".post");
+  console.log(postCard);
+  
+  const id = Number(postCard.dataset.id);
+
+  posts = posts.filter((post) => post.id !== id);
+
+  savePosts();
+  renderPosts();
+});
+
 posts = getPosts();
 renderPosts();
