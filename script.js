@@ -53,7 +53,7 @@ postForm.addEventListener("submit", (e) => {
 
     resetForm();
   } else {
-    posts.push({
+    posts.unshift({
       id: id,
       title: title[0].toUpperCase() + title.slice(1),
       text: text[0].toUpperCase() + text.slice(1),
